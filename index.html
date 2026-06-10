@@ -1,0 +1,1140 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --pink:#FF6B9D;--purple:#A855F7;--blue:#3B82F6;--cyan:#06B6D4;
+  --green:#22C55E;--yellow:#EAB308;--orange:#F97316;--red:#EF4444;
+  --bg:#FFF8FF;--card:#fff;
+}
+body{font-family:'Nunito',sans-serif;background:var(--bg);min-height:100vh;overflow-x:hidden;}
+
+/* ANIMATED BG */
+.stars-bg{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;}
+.star{position:absolute;border-radius:50%;animation:twinkle 2s infinite alternate;}
+@keyframes twinkle{0%{opacity:0.2;transform:scale(0.8);}100%{opacity:1;transform:scale(1.2);}}
+
+.wrap{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:12px;}
+
+/* HEADER */
+.hero{background:linear-gradient(135deg,#7C3AED,#DB2777,#EA580C);border-radius:28px;padding:2rem 1.5rem;text-align:center;color:#fff;margin-bottom:1.5rem;position:relative;overflow:hidden;animation:popIn .6s cubic-bezier(.34,1.56,.64,1);}
+@keyframes popIn{0%{transform:scale(0.7);opacity:0;}100%{transform:scale(1);opacity:1;}}
+.hero::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.08);}
+.hero-emoji{font-size:52px;margin-bottom:0.4rem;animation:bounce2 1s infinite alternate;}
+@keyframes bounce2{0%{transform:translateY(0);}100%{transform:translateY(-10px);}}
+.hero h1{font-size:26px;font-weight:900;letter-spacing:-0.5px;text-shadow:0 2px 8px rgba(0,0,0,0.3);}
+.hero p{font-size:14px;opacity:0.9;margin-top:6px;}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:1rem;}
+.badge{background:rgba(255,255,255,0.2);border-radius:20px;padding:5px 14px;font-size:13px;font-weight:700;}
+
+/* PROGRESS */
+.progress-wrap{margin-bottom:1.2rem;}
+.progress-label{font-size:13px;font-weight:800;color:var(--purple);margin-bottom:5px;text-align:center;}
+.progress-bar-bg{background:#E9D5FF;border-radius:20px;height:16px;overflow:hidden;border:2px solid var(--purple);}
+.progress-bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--purple),var(--pink));transition:width .6s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;justify-content:flex-end;padding-right:6px;}
+.progress-bar-fill span{font-size:10px;font-weight:900;color:#fff;}
+.stars-row{display:flex;gap:4px;justify-content:center;margin-top:6px;}
+.star-pts{font-size:22px;transition:all .3s;filter:grayscale(1);}
+.star-pts.earned{filter:none;animation:starPop .4s cubic-bezier(.34,1.56,.64,1);}
+@keyframes starPop{0%{transform:scale(0);}100%{transform:scale(1);}}
+
+/* NAV */
+.nav-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:1.2rem;scrollbar-width:none;}
+.nav-tabs::-webkit-scrollbar{display:none;}
+.tab-btn{flex-shrink:0;padding:8px 14px;border-radius:14px;border:2.5px solid transparent;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;cursor:pointer;transition:all .2s;background:#fff;color:#6B7280;}
+.tab-btn.active{color:#fff;border-color:transparent;transform:scale(1.05);}
+.tab-btn.t0.active{background:linear-gradient(135deg,#7C3AED,#A855F7);}
+.tab-btn.t1.active{background:linear-gradient(135deg,#2563EB,#06B6D4);}
+.tab-btn.t2.active{background:linear-gradient(135deg,#D97706,#F97316);}
+.tab-btn.t3.active{background:linear-gradient(135deg,#DB2777,#F472B6);}
+.tab-btn.t4.active{background:linear-gradient(135deg,#059669,#22C55E);}
+.tab-btn.t5.active{background:linear-gradient(135deg,#7C3AED,#DB2777);}
+.tab-btn.t6.active{background:linear-gradient(135deg,#EA580C,#EAB308);}
+.tab-btn.t7.active{background:linear-gradient(135deg,#0891B2,#7C3AED);}
+
+/* SECTIONS */
+.sec{display:none;}
+.sec.visible{display:block;animation:slideIn .35s ease-out;}
+@keyframes slideIn{0%{transform:translateY(18px);opacity:0;}100%{transform:translateY(0);opacity:1;}}
+
+/* CARDS */
+.card{background:#fff;border-radius:20px;padding:1.25rem 1.5rem;margin-bottom:1.2rem;border:2.5px solid #E9D5FF;box-shadow:0 4px 20px rgba(168,85,247,0.08);}
+.card-blue{border-color:#BFDBFE;}
+.card-orange{border-color:#FED7AA;}
+.card-pink{border-color:#FBCFE8;}
+.card-green{border-color:#BBF7D0;}
+.card-yellow{border-color:#FEF08A;}
+
+.sec-title{display:flex;align-items:center;gap:10px;margin-bottom:1.2rem;}
+.sec-icon{width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+.sec-icon.purple{background:linear-gradient(135deg,#7C3AED,#A855F7);}
+.sec-icon.blue{background:linear-gradient(135deg,#2563EB,#06B6D4);}
+.sec-icon.orange{background:linear-gradient(135deg,#D97706,#F97316);}
+.sec-icon.pink{background:linear-gradient(135deg,#DB2777,#F472B6);}
+.sec-icon.green{background:linear-gradient(135deg,#059669,#22C55E);}
+.sec-icon.rainbow{background:linear-gradient(135deg,#7C3AED,#DB2777,#EA580C);}
+.sec-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#9CA3AF;margin-bottom:2px;}
+.sec-name{font-size:20px;font-weight:900;color:#1F2937;}
+
+/* FORMULA */
+.formula{background:linear-gradient(135deg,#4C1D95,#6D28D9);color:#fff;border-radius:18px;padding:1.25rem;margin-bottom:1.2rem;text-align:center;}
+.formula-title{font-size:11px;font-weight:800;opacity:.7;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;}
+.formula-main{font-size:18px;font-weight:900;font-family:monospace;letter-spacing:.04em;line-height:1.6;}
+.formula-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;}
+.chip{background:rgba(255,255,255,0.18);border-radius:12px;padding:5px 14px;font-size:13px;font-weight:700;}
+
+/* EXAMPLES */
+.ex-row{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:2px dashed #F3E8FF;}
+.ex-row:last-child{border-bottom:none;}
+.ex-num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:#fff;flex-shrink:0;margin-top:2px;}
+.ex-en{font-size:16px;font-weight:800;color:#4C1D95;margin-bottom:2px;}
+.ex-es{font-size:13px;color:#6B7280;margin-bottom:4px;}
+
+/* AUDIO BTN */
+.abtn{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:30px;padding:7px 16px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;cursor:pointer;transition:all .2s;color:#fff;}
+.abtn:hover{transform:scale(1.07);}
+.abtn:active{transform:scale(0.95);}
+.abtn.purple-btn{background:linear-gradient(135deg,#7C3AED,#A855F7);}
+.abtn.blue-btn{background:linear-gradient(135deg,#2563EB,#06B6D4);}
+.abtn.green-btn{background:linear-gradient(135deg,#059669,#22C55E);}
+.abtn.orange-btn{background:linear-gradient(135deg,#D97706,#F97316);}
+.abtn.pink-btn{background:linear-gradient(135deg,#DB2777,#F472B6);}
+.abtn.playing{background:linear-gradient(135deg,#EF4444,#F97316)!important;}
+
+/* VOCAB GRID */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:1rem;}
+.vocab-card{background:linear-gradient(135deg,#F3E8FF,#EDE9FE);border:2.5px solid #C4B5FD;border-radius:16px;padding:14px;text-align:center;cursor:pointer;transition:all .2s;}
+.vocab-card:hover{transform:scale(1.06);}
+.vocab-card .vc-emoji{font-size:32px;margin-bottom:6px;}
+.vocab-card .vc-en{font-size:15px;font-weight:900;color:#4C1D95;}
+.vocab-card .vc-es{font-size:12px;color:#7C3AED;font-weight:700;}
+
+/* QUIZ */
+.quiz-q{margin-bottom:1.5rem;}
+.quiz-q-text{font-size:15px;font-weight:800;color:#1F2937;margin-bottom:10px;}
+.opts{display:flex;flex-direction:column;gap:8px;}
+.opt{border:2.5px solid #E9D5FF;border-radius:14px;padding:11px 18px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;cursor:pointer;background:#fff;text-align:left;transition:all .18s;color:#1F2937;}
+.opt:hover{border-color:var(--purple);background:#F3E8FF;}
+.opt.correct{border-color:var(--green);background:#F0FFF4;color:#166534;}
+.opt.wrong{border-color:var(--red);background:#FFF5F5;color:#991B1B;}
+.qfb{font-size:13px;margin-top:6px;font-weight:800;}
+.qfb.ok{color:var(--green);}
+.qfb.bad{color:var(--red);}
+
+/* WRITING */
+.write-prompt{background:linear-gradient(135deg,#EDE9FE,#FCE7F3);border:2.5px solid #C4B5FD;border-radius:14px;padding:10px 16px;margin-bottom:8px;font-size:14px;font-weight:800;color:#4C1D95;}
+.write-box{width:100%;border:2.5px solid #E9D5FF;border-radius:14px;padding:11px 14px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;color:#1F2937;background:#fff;resize:vertical;min-height:50px;transition:border-color .2s;}
+.write-box:focus{outline:none;border-color:var(--purple);}
+.write-item{margin-bottom:1.1rem;}
+
+/* GAME SPECIFIC */
+/* Matching game */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem;}
+.match-col{display:flex;flex-direction:column;gap:8px;}
+.match-item{border:2.5px solid #E9D5FF;border-radius:14px;padding:11px 14px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;cursor:pointer;background:#fff;text-align:center;transition:all .2s;color:#1F2937;}
+.match-item:hover{border-color:var(--purple);background:#F3E8FF;}
+.match-item.selected{border-color:var(--purple);background:#EDE9FE;color:#4C1D95;}
+.match-item.matched{border-color:var(--green);background:#F0FFF4;color:#166534;cursor:default;}
+.match-item.wrong-flash{border-color:var(--red);background:#FFF5F5;animation:shake .4s ease;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+
+/* Word builder */
+.word-tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:54px;background:#F3E8FF;border-radius:14px;padding:10px;border:2.5px dashed #C4B5FD;margin-bottom:12px;align-items:center;}
+.tile{border:2.5px solid #A855F7;border-radius:12px;padding:8px 14px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:900;cursor:pointer;background:#fff;color:#4C1D95;transition:all .2s;}
+.tile:hover{background:#EDE9FE;transform:scale(1.08);}
+.tile.used{background:#E9D5FF;color:#9CA3AF;cursor:not-allowed;border-color:#D8B4FE;}
+.tile.dropped{background:linear-gradient(135deg,#7C3AED,#A855F7);color:#fff;border-color:transparent;}
+.wb-answer{background:#fff;border:2.5px solid #E9D5FF;border-radius:14px;padding:10px 14px;min-height:48px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+
+/* Sentence scramble */
+.scramble-tiles{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:#FEF3C7;border-radius:14px;border:2.5px dashed #FCD34D;margin-bottom:10px;}
+.sc-tile{border:2.5px solid #F59E0B;border-radius:12px;padding:8px 16px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:900;cursor:pointer;background:#fff;color:#92400E;transition:all .2s;}
+.sc-tile:hover{background:#FEF3C7;transform:scale(1.08);}
+.sc-tile.placed{background:linear-gradient(135deg,#D97706,#F97316);color:#fff;border-color:transparent;}
+.sc-answer{background:#fff;border:2.5px solid #FCD34D;border-radius:14px;padding:10px 14px;min-height:50px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.sc-placed-tile{border:2.5px solid #D97706;border-radius:12px;padding:8px 14px;font-size:15px;font-weight:900;background:linear-gradient(135deg,#FEF3C7,#FDE68A);color:#92400E;cursor:pointer;}
+
+/* Bingo */
+.bingo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:1rem;}
+.bingo-cell{border:2.5px solid #BFDBFE;border-radius:12px;padding:10px 4px;text-align:center;font-size:11px;font-weight:800;cursor:pointer;background:#fff;color:#1E40AF;transition:all .18s;min-height:52px;display:flex;align-items:center;justify-content:center;}
+.bingo-cell:hover{border-color:var(--blue);background:#EFF6FF;}
+.bingo-cell.marked{background:linear-gradient(135deg,#2563EB,#06B6D4);color:#fff;border-color:transparent;animation:cellPop .3s cubic-bezier(.34,1.56,.64,1);}
+@keyframes cellPop{0%{transform:scale(0.8);}100%{transform:scale(1);}}
+.bingo-caller{background:linear-gradient(135deg,#1E40AF,#2563EB);color:#fff;border-radius:16px;padding:1.2rem;text-align:center;margin-bottom:1rem;}
+.caller-word{font-size:24px;font-weight:900;letter-spacing:.05em;}
+.caller-es{font-size:14px;opacity:.8;margin-top:4px;}
+
+/* Spinner game */
+.spin-wheel-wrap{text-align:center;margin-bottom:1rem;}
+.spin-wheel{display:inline-block;position:relative;width:180px;height:180px;}
+.spin-segments{border-radius:50%;width:180px;height:180px;transition:transform 3s cubic-bezier(.17,.67,.12,1);}
+.spin-arrow{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:28px;}
+.spin-result{background:linear-gradient(135deg,#FEF3C7,#FDE68A);border:3px solid #F59E0B;border-radius:16px;padding:1rem;text-align:center;margin-bottom:1rem;min-height:60px;}
+.spin-result-word{font-size:22px;font-weight:900;color:#92400E;}
+.spin-result-es{font-size:14px;color:#B45309;margin-top:4px;}
+
+/* NAV BTNS */
+.nav-acts{display:flex;justify-content:space-between;gap:10px;margin-top:1rem;}
+.nav-act{flex:1;padding:12px 16px;border-radius:16px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:900;cursor:pointer;border:2.5px solid;transition:all .2s;}
+.nav-act:hover{transform:scale(1.03);}
+.nav-act.prev{background:#fff;color:var(--purple);border-color:var(--purple);}
+.nav-act.next{background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;border-color:transparent;}
+
+/* SCORE POP */
+.score-pop{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);background:linear-gradient(135deg,#7C3AED,#DB2777);color:#fff;border-radius:24px;padding:2rem 3rem;text-align:center;z-index:9999;animation:none;}
+.score-pop.show{animation:popScore .5s cubic-bezier(.34,1.56,.64,1) forwards;}
+.score-pop.hide{animation:hideScore .3s ease-in forwards;}
+@keyframes popScore{0%{transform:translate(-50%,-50%) scale(0);opacity:0;}100%{transform:translate(-50%,-50%) scale(1);opacity:1;}}
+@keyframes hideScore{0%{transform:translate(-50%,-50%) scale(1);opacity:1;}100%{transform:translate(-50%,-50%) scale(0);opacity:0;}}
+.pop-emoji{font-size:52px;}
+.pop-text{font-size:22px;font-weight:900;margin-top:6px;}
+
+/* TROPHY */
+.trophy-row{display:flex;gap:8px;align-items:center;background:linear-gradient(135deg,#FEF3C7,#FDE68A);border:3px solid #F59E0B;border-radius:16px;padding:1rem;margin-bottom:1rem;}
+.trophy-big{font-size:40px;}
+.trophy-text{font-size:14px;font-weight:800;color:#92400E;}
+
+/* DIVIDER */
+.divider{height:3px;border-radius:3px;background:linear-gradient(90deg,#7C3AED,#DB2777,#EA580C);margin:1.2rem 0;}
+
+/* RULE BOX */
+.rule-box{border-left:5px solid var(--purple);border-radius:14px;padding:12px 16px;background:#F3E8FF;margin-bottom:1rem;}
+.rule-box p{font-size:14px;color:#4C1D95;font-weight:700;margin-bottom:4px;}
+.rule-box p:last-child{margin-bottom:0;}
+
+/* RESPONSIVE */
+@media(max-width:500px){
+  .hero h1{font-size:20px;}
+  .bingo-grid{grid-template-columns:repeat(3,1fr);}
+  .match-grid{grid-template-columns:1fr;}
+}
+</style>
+
+<!-- STARS BG -->
+<div class="stars-bg" id="stars-bg"></div>
+
+<!-- SCORE POP -->
+<div class="score-pop" id="score-pop">
+  <div class="pop-emoji" id="pop-emoji">⭐</div>
+  <div class="pop-text" id="pop-text">+10 puntos!</div>
+</div>
+
+<div class="wrap">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-emoji">🌟</div>
+  <h1>El Presente Simple en Inglés</h1>
+  <p>¡Aprende jugando con tus amigos! 🎮</p>
+  <div class="badges">
+    <div class="badge">⏱️ 1 hora</div>
+    <div class="badge">🎮 8 juegos</div>
+    <div class="badge">🔊 Audio americano</div>
+    <div class="badge">⭐ Gana estrellas</div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <div class="progress-label">Tu progreso: <span id="pts-label">0</span> estrellas ⭐</div>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="prog-bar" style="width:0%"><span id="prog-pct"></span></div>
+  </div>
+  <div class="stars-row" id="stars-row">
+    <span class="star-pts" id="st0">⭐</span><span class="star-pts" id="st1">⭐</span><span class="star-pts" id="st2">⭐</span>
+    <span class="star-pts" id="st3">⭐</span><span class="star-pts" id="st4">⭐</span><span class="star-pts" id="st5">⭐</span>
+    <span class="star-pts" id="st6">⭐</span><span class="star-pts" id="st7">⭐</span><span class="star-pts" id="st8">⭐</span>
+    <span class="star-pts" id="st9">⭐</span>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="nav-tabs">
+  <button class="tab-btn t0 active" onclick="goSec(0)">📖 Lección</button>
+  <button class="tab-btn t1" onclick="goSec(1)">🃏 Vocabu.</button>
+  <button class="tab-btn t2" onclick="goSec(2)">🎯 Juego 1</button>
+  <button class="tab-btn t3" onclick="goSec(3)">🔀 Juego 2</button>
+  <button class="tab-btn t4" onclick="goSec(4)">🧩 Juego 3</button>
+  <button class="tab-btn t6" onclick="goSec(6)">✍️ Escribo</button>
+  <button class="tab-btn t7" onclick="goSec(7)">🏆 Final</button>
+</div>
+
+<!-- ===================== SEC 0: LECCIÓN ===================== -->
+<div class="sec visible" id="sec0">
+  <div class="sec-title">
+    <div class="sec-icon purple">📖</div>
+    <div>
+      <div class="sec-label">Parte 1 · Lección</div>
+      <div class="sec-name">¿Qué es el Presente Simple?</div>
+    </div>
+  </div>
+
+  <div class="card card-blue">
+    <div style="font-size:15px;font-weight:800;color:#1E40AF;margin-bottom:8px;">💡 ¿Para qué sirve?</div>
+    <p style="font-size:14px;color:#1F2937;line-height:1.7;">Usamos el <strong>Presente Simple</strong> en inglés para hablar de cosas que hacemos <strong>todos los días</strong>, de rutinas y de cosas que son siempre verdad.</p>
+    <p style="font-size:14px;color:#1F2937;margin-top:8px;">Por ejemplo: "Yo como pizza" → <strong>"I eat pizza"</strong> 🍕</p>
+  </div>
+
+  <div class="formula">
+    <div class="formula-title">🔑 La fórmula básica</div>
+    <div class="formula-main">Sujeto + Verbo + (complemento)</div>
+    <div class="formula-chips">
+      <div class="chip">I eat 🍎</div>
+      <div class="chip">You play ⚽</div>
+      <div class="chip">We sleep 😴</div>
+    </div>
+  </div>
+
+  <div class="card card-pink">
+    <div style="font-size:15px;font-weight:800;color:#9D174D;margin-bottom:10px;">👤 Los sujetos en inglés — escucha cada uno</div>
+    <div class="vocab-grid" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr));">
+      <div style="background:#FCE7F3;border:2px solid #FBCFE8;border-radius:14px;padding:12px;text-align:center;">
+        <div style="font-size:26px;">🧒</div>
+        <div style="font-size:16px;font-weight:900;color:#9D174D;">I</div>
+        <div style="font-size:12px;color:#DB2777;font-weight:700;">Yo</div>
+        <button class="abtn pink-btn" style="margin-top:6px;padding:5px 10px;font-size:11px;" onclick="spk('I',this)">▶ Oír</button>
+      </div>
+      <div style="background:#EFF6FF;border:2px solid #BFDBFE;border-radius:14px;padding:12px;text-align:center;">
+        <div style="font-size:26px;">👉</div>
+        <div style="font-size:16px;font-weight:900;color:#1E40AF;">You</div>
+        <div style="font-size:12px;color:#2563EB;font-weight:700;">Tú / Usted</div>
+        <button class="abtn blue-btn" style="margin-top:6px;padding:5px 10px;font-size:11px;" onclick="spk('You',this)">▶ Oír</button>
+      </div>
+      <div style="background:#F0FFF4;border:2px solid #BBF7D0;border-radius:14px;padding:12px;text-align:center;">
+        <div style="font-size:26px;">👦</div>
+        <div style="font-size:16px;font-weight:900;color:#166534;">He</div>
+        <div style="font-size:12px;color:#22C55E;font-weight:700;">Él</div>
+        <button class="abtn green-btn" style="margin-top:6px;padding:5px 10px;font-size:11px;" onclick="spk('He',this)">▶ Oír</button>
+      </div>
+      <div style="background:#FFF5F7;border:2px solid #FBCFE8;border-radius:14px;padding:12px;text-align:center;">
+        <div style="font-size:26px;">👧</div>
+        <div style="font-size:16px;font-weight:900;color:#9D174D;">She</div>
+        <div style="font-size:12px;color:#DB2777;font-weight:700;">Ella</div>
+        <button class="abtn pink-btn" style="margin-top:6px;padding:5px 10px;font-size:11px;" onclick="spk('She',this)">▶ Oír</button>
+      </div>
+      <div style="background:#F3E8FF;border:2px solid #C4B5FD;border-radius:14px;padding:12px;text-align:center;">
+        <div style="font-size:26px;">👫</div>
+        <div style="font-size:16px;font-weight:900;color:#4C1D95;">We</div>
+        <div style="font-size:12px;color:#7C3AED;font-weight:700;">Nosotros</div>
+        <button class="abtn purple-btn" style="margin-top:6px;padding:5px 10px;font-size:11px;" onclick="spk('We',this)">▶ Oír</button>
+      </div>
+      <div style="background:#FFF7ED;border:2px solid #FED7AA;border-radius:14px;padding:12px;text-align:center;">
+        <div style="font-size:26px;">👨‍👩‍👧</div>
+        <div style="font-size:16px;font-weight:900;color:#9A3412;">They</div>
+        <div style="font-size:12px;color:#EA580C;font-weight:700;">Ellos/as</div>
+        <button class="abtn orange-btn" style="margin-top:6px;padding:5px 10px;font-size:11px;" onclick="spk('They',this)">▶ Oír</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-yellow">
+    <div style="font-size:15px;font-weight:800;color:#92400E;margin-bottom:8px;">⚠️ Regla importante — He / She / It</div>
+    <div class="rule-box">
+      <p>Cuando usamos <strong>He, She o It</strong> → el verbo lleva una <strong>"s"</strong> al final</p>
+      <p>I eat → <strong>He eat<u>s</u></strong> · I play → <strong>She play<u>s</u></strong></p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="abtn orange-btn" style="font-size:13px;" onclick="spk('He eats pizza. She plays soccer.',this)">▶ Escuchar ejemplos</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:15px;font-weight:800;color:#4C1D95;margin-bottom:10px;">📚 Ejemplos con audio — haz clic para escuchar</div>
+    <div class="ex-row">
+      <div class="ex-num" style="background:linear-gradient(135deg,#7C3AED,#A855F7);">1</div>
+      <div style="flex:1;">
+        <div class="ex-en">I eat breakfast every day.</div>
+        <div class="ex-es">Yo desayuno todos los días.</div>
+        <button class="abtn purple-btn" style="font-size:12px;padding:5px 12px;" onclick="spk('I eat breakfast every day.',this)">▶ Escuchar</button>
+      </div>
+    </div>
+    <div class="ex-row">
+      <div class="ex-num" style="background:linear-gradient(135deg,#2563EB,#06B6D4);">2</div>
+      <div style="flex:1;">
+        <div class="ex-en">You play soccer at school.</div>
+        <div class="ex-es">Tú juegas fútbol en la escuela.</div>
+        <button class="abtn blue-btn" style="font-size:12px;padding:5px 12px;" onclick="spk('You play soccer at school.',this)">▶ Escuchar</button>
+      </div>
+    </div>
+    <div class="ex-row">
+      <div class="ex-num" style="background:linear-gradient(135deg,#DB2777,#F472B6);">3</div>
+      <div style="flex:1;">
+        <div class="ex-en">She reads books at night.</div>
+        <div class="ex-es">Ella lee libros de noche.</div>
+        <button class="abtn pink-btn" style="font-size:12px;padding:5px 12px;" onclick="spk('She reads books at night.',this)">▶ Escuchar</button>
+      </div>
+    </div>
+    <div class="ex-row">
+      <div class="ex-num" style="background:linear-gradient(135deg,#059669,#22C55E);">4</div>
+      <div style="flex:1;">
+        <div class="ex-en">He watches TV in the afternoon.</div>
+        <div class="ex-es">Él ve televisión en la tarde.</div>
+        <button class="abtn green-btn" style="font-size:12px;padding:5px 12px;" onclick="spk('He watches TV in the afternoon.',this)">▶ Escuchar</button>
+      </div>
+    </div>
+    <div class="ex-row">
+      <div class="ex-num" style="background:linear-gradient(135deg,#D97706,#F97316);">5</div>
+      <div style="flex:1;">
+        <div class="ex-en">We drink milk every morning.</div>
+        <div class="ex-es">Nosotros bebemos leche cada mañana.</div>
+        <button class="abtn orange-btn" style="font-size:12px;padding:5px 12px;" onclick="spk('We drink milk every morning.',this)">▶ Escuchar</button>
+      </div>
+    </div>
+    <div class="ex-row">
+      <div class="ex-num" style="background:linear-gradient(135deg,#7C3AED,#DB2777);">6</div>
+      <div style="flex:1;">
+        <div class="ex-en">They like to run in the park.</div>
+        <div class="ex-es">Ellos les gusta correr en el parque.</div>
+        <button class="abtn purple-btn" style="font-size:12px;padding:5px 12px;" onclick="spk('They like to run in the park.',this)">▶ Escuchar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-acts">
+    <button class="nav-act next" onclick="goSec(1)">Siguiente: Vocabulario 🃏 →</button>
+  </div>
+</div>
+
+<!-- ===================== SEC 1: VOCABULARIO ===================== -->
+<div class="sec" id="sec1">
+  <div class="sec-title">
+    <div class="sec-icon blue">🃏</div>
+    <div>
+      <div class="sec-label">Parte 2 · Vocabulario</div>
+      <div class="sec-name">Palabras de acción (verbos)</div>
+    </div>
+  </div>
+
+  <div class="card card-blue" style="margin-bottom:1rem;">
+    <p style="font-size:14px;font-weight:700;color:#1E40AF;">¡Haz clic en cada tarjeta para escuchar cómo se dice en inglés americano! 🔊</p>
+  </div>
+
+  <div class="vocab-grid">
+    <div class="vocab-card" onclick="spkVocab('eat','comer',this)"><div class="vc-emoji">🍎</div><div class="vc-en">eat</div><div class="vc-es">comer</div></div>
+    <div class="vocab-card" onclick="spkVocab('drink','beber',this)"><div class="vc-emoji">🥤</div><div class="vc-en">drink</div><div class="vc-es">beber</div></div>
+    <div class="vocab-card" onclick="spkVocab('play','jugar',this)"><div class="vc-emoji">⚽</div><div class="vc-en">play</div><div class="vc-es">jugar</div></div>
+    <div class="vocab-card" onclick="spkVocab('sleep','dormir',this)"><div class="vc-emoji">😴</div><div class="vc-en">sleep</div><div class="vc-es">dormir</div></div>
+    <div class="vocab-card" onclick="spkVocab('read','leer',this)"><div class="vc-emoji">📖</div><div class="vc-en">read</div><div class="vc-es">leer</div></div>
+    <div class="vocab-card" onclick="spkVocab('write','escribir',this)"><div class="vc-emoji">✏️</div><div class="vc-en">write</div><div class="vc-es">escribir</div></div>
+    <div class="vocab-card" onclick="spkVocab('run','correr',this)"><div class="vc-emoji">🏃</div><div class="vc-en">run</div><div class="vc-es">correr</div></div>
+    <div class="vocab-card" onclick="spkVocab('jump','saltar',this)"><div class="vc-emoji">🦘</div><div class="vc-en">jump</div><div class="vc-es">saltar</div></div>
+    <div class="vocab-card" onclick="spkVocab('sing','cantar',this)"><div class="vc-emoji">🎤</div><div class="vc-en">sing</div><div class="vc-es">cantar</div></div>
+    <div class="vocab-card" onclick="spkVocab('dance','bailar',this)"><div class="vc-emoji">💃</div><div class="vc-en">dance</div><div class="vc-es">bailar</div></div>
+    <div class="vocab-card" onclick="spkVocab('swim','nadar',this)"><div class="vc-emoji">🏊</div><div class="vc-en">swim</div><div class="vc-es">nadar</div></div>
+    <div class="vocab-card" onclick="spkVocab('watch','ver',this)"><div class="vc-emoji">📺</div><div class="vc-en">watch</div><div class="vc-es">ver / mirar</div></div>
+    <div class="vocab-card" onclick="spkVocab('like','gustar',this)"><div class="vc-emoji">❤️</div><div class="vc-en">like</div><div class="vc-es">gustar</div></div>
+    <div class="vocab-card" onclick="spkVocab('love','amar',this)"><div class="vc-emoji">🥰</div><div class="vc-en">love</div><div class="vc-es">amar / querer</div></div>
+    <div class="vocab-card" onclick="spkVocab('go','ir',this)"><div class="vc-emoji">🚶</div><div class="vc-en">go</div><div class="vc-es">ir</div></div>
+    <div class="vocab-card" onclick="spkVocab('have','tener',this)"><div class="vc-emoji">👐</div><div class="vc-en">have</div><div class="vc-es">tener</div></div>
+  </div>
+
+  <div class="card card-green">
+    <div style="font-size:15px;font-weight:800;color:#166534;margin-bottom:8px;">✅ Mini Quiz — ¿Recuerdas el verbo?</div>
+    <div id="vq1" class="quiz-q">
+      <div class="quiz-q-text">¿Cuál verbo significa "dormir"?</div>
+      <div class="opts">
+        <button class="opt" onclick="chkQ(this,false,'vq1','vqfb1')">eat</button>
+        <button class="opt" onclick="chkQ(this,true,'vq1','vqfb1')">sleep</button>
+        <button class="opt" onclick="chkQ(this,false,'vq1','vqfb1')">jump</button>
+      </div>
+      <div class="qfb" id="vqfb1"></div>
+    </div>
+    <div id="vq2" class="quiz-q" style="margin-top:1rem;">
+      <div class="quiz-q-text">¿Cómo se dice "correr" en inglés?</div>
+      <div class="opts">
+        <button class="opt" onclick="chkQ(this,false,'vq2','vqfb2')">swim</button>
+        <button class="opt" onclick="chkQ(this,false,'vq2','vqfb2')">dance</button>
+        <button class="opt" onclick="chkQ(this,true,'vq2','vqfb2')">run</button>
+      </div>
+      <div class="qfb" id="vqfb2"></div>
+    </div>
+    <div id="vq3" class="quiz-q" style="margin-top:1rem;">
+      <div class="quiz-q-text">¿Qué significa "watch"?</div>
+      <div class="opts">
+        <button class="opt" onclick="chkQ(this,false,'vq3','vqfb3')">leer</button>
+        <button class="opt" onclick="chkQ(this,true,'vq3','vqfb3')">ver / mirar</button>
+        <button class="opt" onclick="chkQ(this,false,'vq3','vqfb3')">saltar</button>
+      </div>
+      <div class="qfb" id="vqfb3"></div>
+    </div>
+  </div>
+
+  <div class="nav-acts">
+    <button class="nav-act prev" onclick="goSec(0)">← Lección</button>
+    <button class="nav-act next" onclick="goSec(2)">Juego 1 🎯 →</button>
+  </div>
+</div>
+
+<!-- ===================== SEC 2: JUEGO 1 — QUIZ ===================== -->
+<div class="sec" id="sec2">
+  <div class="sec-title">
+    <div class="sec-icon orange">🎯</div>
+    <div>
+      <div class="sec-label">Juego 1 · Preguntas rápidas</div>
+      <div class="sec-name">¡Responde y gana estrellas!</div>
+    </div>
+  </div>
+
+  <div class="trophy-row">
+    <div class="trophy-big">🏆</div>
+    <div class="trophy-text">Responde bien para ganar ⭐ estrellas. ¡Escucha el audio antes de responder!</div>
+  </div>
+
+  <div class="card" id="g1q1">
+    <div style="margin-bottom:8px;"><button class="abtn blue-btn" onclick="spk('I eat lunch at school.',this)">▶ Escuchar</button></div>
+    <div class="quiz-q-text">1. ¿Qué significa: "I eat lunch at school"?</div>
+    <div class="opts">
+      <button class="opt" onclick="chkQ(this,false,'g1q1','g1fb1',true)">Yo juego en la escuela</button>
+      <button class="opt" onclick="chkQ(this,true,'g1q1','g1fb1',true)">Yo almuerzo en la escuela</button>
+      <button class="opt" onclick="chkQ(this,false,'g1q1','g1fb1',true)">Yo duermo en la escuela</button>
+    </div>
+    <div class="qfb" id="g1fb1"></div>
+  </div>
+
+  <div class="card" id="g1q2">
+    <div style="margin-bottom:8px;"><button class="abtn blue-btn" onclick="spk('She sings every morning.',this)">▶ Escuchar</button></div>
+    <div class="quiz-q-text">2. ¿Cuál oración usa bien la regla de She/He?</div>
+    <div class="opts">
+      <button class="opt" onclick="chkQ(this,false,'g1q2','g1fb2',true)">She sing every morning.</button>
+      <button class="opt" onclick="chkQ(this,true,'g1q2','g1fb2',true)">She sings every morning.</button>
+      <button class="opt" onclick="chkQ(this,false,'g1q2','g1fb2',true)">She singed every morning.</button>
+    </div>
+    <div class="qfb" id="g1fb2"></div>
+  </div>
+
+  <div class="card" id="g1q3">
+    <div style="margin-bottom:8px;"><button class="abtn blue-btn" onclick="spk('They play soccer in the park.',this)">▶ Escuchar</button></div>
+    <div class="quiz-q-text">3. "They play soccer in the park." → ¿Cuál es la traducción?</div>
+    <div class="opts">
+      <button class="opt" onclick="chkQ(this,false,'g1q3','g1fb3',true)">Ellos nadan en el parque.</button>
+      <button class="opt" onclick="chkQ(this,false,'g1q3','g1fb3',true)">Ellos corren en el parque.</button>
+      <button class="opt" onclick="chkQ(this,true,'g1q3','g1fb3',true)">Ellos juegan fútbol en el parque.</button>
+    </div>
+    <div class="qfb" id="g1fb3"></div>
+  </div>
+
+  <div class="card" id="g1q4">
+    <div style="margin-bottom:8px;"><button class="abtn blue-btn" onclick="spk('He reads books every day.',this)">▶ Escuchar</button></div>
+    <div class="quiz-q-text">4. Completa: "He _____ books every day."</div>
+    <div class="opts">
+      <button class="opt" onclick="chkQ(this,false,'g1q4','g1fb4',true)">read</button>
+      <button class="opt" onclick="chkQ(this,true,'g1q4','g1fb4',true)">reads</button>
+      <button class="opt" onclick="chkQ(this,false,'g1q4','g1fb4',true)">reades</button>
+    </div>
+    <div class="qfb" id="g1fb4"></div>
+  </div>
+
+  <div class="card" id="g1q5">
+    <div style="margin-bottom:8px;"><button class="abtn blue-btn" onclick="spk('We drink water every morning.',this)">▶ Escuchar</button></div>
+    <div class="quiz-q-text">5. ¿Cómo se dice "Nosotros bebemos agua cada mañana"?</div>
+    <div class="opts">
+      <button class="opt" onclick="chkQ(this,true,'g1q5','g1fb5',true)">We drink water every morning.</button>
+      <button class="opt" onclick="chkQ(this,false,'g1q5','g1fb5',true)">We drinks water every morning.</button>
+      <button class="opt" onclick="chkQ(this,false,'g1q5','g1fb5',true)">They drink water every morning.</button>
+    </div>
+    <div class="qfb" id="g1fb5"></div>
+  </div>
+
+  <div class="card" id="g1q6">
+    <div style="margin-bottom:8px;"><button class="abtn blue-btn" onclick="spk('I love to dance with my friends.',this)">▶ Escuchar</button></div>
+    <div class="quiz-q-text">6. ¿Qué significa "I love to dance with my friends"?</div>
+    <div class="opts">
+      <button class="opt" onclick="chkQ(this,false,'g1q6','g1fb6',true)">Me gusta nadar con mis amigos.</button>
+      <button class="opt" onclick="chkQ(this,true,'g1q6','g1fb6',true)">Me encanta bailar con mis amigos.</button>
+      <button class="opt" onclick="chkQ(this,false,'g1q6','g1fb6',true)">Me gusta cantar con mis amigos.</button>
+    </div>
+    <div class="qfb" id="g1fb6"></div>
+  </div>
+
+  <div class="nav-acts">
+    <button class="nav-act prev" onclick="goSec(1)">← Vocabulario</button>
+    <button class="nav-act next" onclick="goSec(3)">Juego 2 🔀 →</button>
+  </div>
+</div>
+
+<!-- ===================== SEC 3: JUEGO 2 — MATCHING ===================== -->
+<div class="sec" id="sec3">
+  <div class="sec-title">
+    <div class="sec-icon pink">🔀</div>
+    <div>
+      <div class="sec-label">Juego 2 · Une con flechas</div>
+      <div class="sec-name">¡Une la palabra con su significado!</div>
+    </div>
+  </div>
+
+  <div class="card card-pink">
+    <p style="font-size:14px;font-weight:700;color:#9D174D;margin-bottom:8px;">👆 Haz clic en una palabra en inglés y luego en su traducción en español. ¡Escucha cada palabra antes!</p>
+    <p style="font-size:13px;color:#9D174D;"><span id="match-score-label">Pares encontrados: 0 / 8</span></p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem;">
+    <div>
+      <div style="font-size:13px;font-weight:800;color:#9D174D;margin-bottom:6px;text-align:center;">🇺🇸 Inglés</div>
+      <div style="display:flex;flex-direction:column;gap:8px;" id="match-en"></div>
+    </div>
+    <div>
+      <div style="font-size:13px;font-weight:800;color:#9D174D;margin-bottom:6px;text-align:center;">🇪🇸 Español</div>
+      <div style="display:flex;flex-direction:column;gap:8px;" id="match-es"></div>
+    </div>
+  </div>
+
+  <div id="match-fb" style="font-size:15px;font-weight:900;text-align:center;min-height:28px;"></div>
+  <div style="text-align:center;margin-top:8px;">
+    <button class="abtn purple-btn" onclick="resetMatch()">🔄 Reiniciar juego</button>
+  </div>
+
+  <div class="nav-acts" style="margin-top:1rem;">
+    <button class="nav-act prev" onclick="goSec(2)">← Juego 1</button>
+    <button class="nav-act next" onclick="goSec(4)">Juego 3 🧩 →</button>
+  </div>
+</div>
+
+<!-- ===================== SEC 4: JUEGO 3 — SCRAMBLE ===================== -->
+<div class="sec" id="sec4">
+  <div class="sec-title">
+    <div class="sec-icon green">🧩</div>
+    <div>
+      <div class="sec-label">Juego 3 · Arma la oración</div>
+      <div class="sec-name">¡Ordena las palabras!</div>
+    </div>
+  </div>
+
+  <div class="card card-green">
+    <p style="font-size:14px;font-weight:700;color:#166534;margin-bottom:4px;">👆 Haz clic en las palabras en el orden correcto para armar la oración en inglés.</p>
+    <p style="font-size:13px;color:#166534;">Oración <span id="sc-num">1</span> de <span id="sc-total">6</span></p>
+  </div>
+
+  <div style="background:linear-gradient(135deg,#F0FFF4,#DCFCE7);border:2px solid #BBF7D0;border-radius:16px;padding:1rem;margin-bottom:1rem;">
+    <div style="font-size:13px;font-weight:800;color:#166534;margin-bottom:6px;">🇪🇸 Traducción en español:</div>
+    <div style="font-size:17px;font-weight:900;color:#1F2937;" id="sc-es-hint">—</div>
+    <div style="margin-top:8px;"><button class="abtn green-btn" id="sc-audio-btn" style="font-size:12px;padding:6px 14px;" onclick="scPlayAudio()">▶ Escuchar la oración</button></div>
+  </div>
+
+  <div style="font-size:13px;font-weight:800;color:#374151;margin-bottom:6px;">👇 Tu respuesta:</div>
+  <div class="sc-answer" id="sc-answer"></div>
+
+  <div style="font-size:13px;font-weight:800;color:#374151;margin-bottom:6px;">🔤 Palabras disponibles:</div>
+  <div class="scramble-tiles" id="sc-tiles"></div>
+
+  <div id="sc-fb" style="font-size:15px;font-weight:900;text-align:center;min-height:28px;margin-bottom:8px;"></div>
+
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <button class="abtn orange-btn" onclick="scCheck()">✅ Verificar</button>
+    <button class="abtn" style="background:#6B7280;" onclick="scClear()">🔄 Borrar</button>
+    <button class="abtn" style="background:linear-gradient(135deg,#059669,#22C55E);" onclick="scNext()">Siguiente →</button>
+  </div>
+
+  <div class="nav-acts" style="margin-top:1rem;">
+    <button class="nav-act prev" onclick="goSec(3)">← Juego 2</button>
+  </div>
+</div>
+
+
+<!-- ===================== SEC 6: WRITING ===================== -->
+<div class="sec" id="sec6">
+  <div class="sec-title">
+    <div class="sec-icon orange">✍️</div>
+    <div>
+      <div class="sec-label">Parte 7 · Escribo</div>
+      <div class="sec-name">¡Ahora escribe tú!</div>
+    </div>
+  </div>
+
+  <div class="card card-yellow">
+    <p style="font-size:14px;font-weight:700;color:#92400E;margin-bottom:4px;">✏️ Recuerda la fórmula: <strong>Sujeto + Verbo (+ s si es He/She) + complemento</strong></p>
+  </div>
+
+  <div class="card">
+    <div style="font-size:15px;font-weight:800;color:#4C1D95;margin-bottom:1rem;">📝 Ejercicio 1 — Escucha y completa</div>
+
+    <div class="write-item">
+      <div class="write-prompt"><button class="abtn purple-btn" style="font-size:11px;padding:4px 10px;margin-right:6px;" onclick="spk('I play soccer every day.',this)">▶</button> Completa: I _____ soccer every day.</div>
+      <textarea class="write-box" placeholder="Escribe el verbo correcto aquí..."></textarea>
+    </div>
+    <div class="write-item">
+      <div class="write-prompt"><button class="abtn purple-btn" style="font-size:11px;padding:4px 10px;margin-right:6px;" onclick="spk('She reads a book at night.',this)">▶</button> Completa: She _____ a book at night.</div>
+      <textarea class="write-box" placeholder="Escribe el verbo correcto aquí..."></textarea>
+    </div>
+    <div class="write-item">
+      <div class="write-prompt"><button class="abtn purple-btn" style="font-size:11px;padding:4px 10px;margin-right:6px;" onclick="spk('They swim in the pool.',this)">▶</button> Completa: They _____ in the pool.</div>
+      <textarea class="write-box" placeholder="Escribe el verbo correcto aquí..."></textarea>
+    </div>
+    <div class="write-item">
+      <div class="write-prompt"><button class="abtn purple-btn" style="font-size:11px;padding:4px 10px;margin-right:6px;" onclick="spk('He eats an apple every morning.',this)">▶</button> Completa: He _____ an apple every morning.</div>
+      <textarea class="write-box" placeholder="Escribe el verbo correcto aquí..."></textarea>
+    </div>
+    <div class="write-item">
+      <div class="write-prompt"><button class="abtn purple-btn" style="font-size:11px;padding:4px 10px;margin-right:6px;" onclick="spk('We dance at the party.',this)">▶</button> Completa: We _____ at the party.</div>
+      <textarea class="write-box" placeholder="Escribe el verbo correcto aquí..."></textarea>
+    </div>
+  </div>
+
+  <div class="card card-green">
+    <div style="font-size:15px;font-weight:800;color:#166534;margin-bottom:1rem;">📝 Ejercicio 2 — Traduce al inglés</div>
+    <p style="font-size:13px;color:#166534;margin-bottom:1rem;">Escucha el audio y escribe la oración en inglés:</p>
+
+    <div class="write-item">
+      <div class="write-prompt" style="background:linear-gradient(135deg,#DCFCE7,#BBF7D0);border-color:#86EFAC;">
+        <button class="abtn green-btn" style="font-size:11px;padding:4px 10px;margin-right:6px;" onclick="spk('She likes to sing.',this)">▶</button> Ella le gusta cantar.
+      </div>
+      <textarea class="write-box" placeholder="Escribe la oración en inglés..."></textarea>
+    </div>
+    <div class="write-item">
+      <div class="write-prompt" style="background:linear-gradient(135deg,#DCFCE7,#BBF7D0);border-color:#86EFAC;">
+        <button class="abtn green-btn" style="font-size:11px;padding:4px 10px;margin-right:6px;" onclick="spk('We love to play together.',this)">▶</button> Nosotros amamos jugar juntos.
+      </div>
+      <textarea class="write-box" placeholder="Escribe la oración en inglés..."></textarea>
+    </div>
+    <div class="write-item">
+      <div class="write-prompt" style="background:linear-gradient(135deg,#DCFCE7,#BBF7D0);border-color:#86EFAC;">
+        <button class="abtn green-btn" style="font-size:11px;padding:4px 10px;margin-right:6px;" onclick="spk('He runs in the park every day.',this)">▶</button> Él corre en el parque todos los días.
+      </div>
+      <textarea class="write-box" placeholder="Escribe la oración en inglés..."></textarea>
+    </div>
+  </div>
+
+  <div class="card card-blue">
+    <div style="font-size:15px;font-weight:800;color:#1E40AF;margin-bottom:1rem;">📝 Ejercicio 3 — ¡Crea tus propias oraciones!</div>
+    <p style="font-size:13px;color:#1E40AF;margin-bottom:1rem;">Escribe 4 oraciones sobre lo que TÚ haces todos los días. ¡Usa los verbos que aprendiste!</p>
+    <div style="background:#EFF6FF;border-radius:12px;padding:10px;margin-bottom:1rem;font-size:13px;font-weight:700;color:#1E40AF;">
+      💡 Verbos que puedes usar: eat, drink, play, sleep, read, sing, dance, swim, run, watch...
+    </div>
+    <div class="write-item">
+      <div class="write-prompt" style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border-color:#93C5FD;">Oración 1 — Usa: "I ..."</div>
+      <textarea class="write-box" placeholder="I ..." rows="2"></textarea>
+    </div>
+    <div class="write-item">
+      <div class="write-prompt" style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border-color:#93C5FD;">Oración 2 — Usa: "She ..." o "He ..."</div>
+      <textarea class="write-box" placeholder="She/He ..." rows="2"></textarea>
+    </div>
+    <div class="write-item">
+      <div class="write-prompt" style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border-color:#93C5FD;">Oración 3 — Usa: "We ..."</div>
+      <textarea class="write-box" placeholder="We ..." rows="2"></textarea>
+    </div>
+    <div class="write-item">
+      <div class="write-prompt" style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border-color:#93C5FD;">Oración 4 — ¡Libre! Usa lo que quieras</div>
+      <textarea class="write-box" placeholder="..." rows="2"></textarea>
+    </div>
+  </div>
+
+  <div class="nav-acts">
+    <button class="nav-act next" onclick="goSec(7)">Final 🏆 →</button>
+  </div>
+</div>
+
+<!-- ===================== SEC 7: FINAL ===================== -->
+<div class="sec" id="sec7">
+  <div style="text-align:center;margin-bottom:1.5rem;">
+    <div style="font-size:70px;animation:bounce2 1s infinite alternate;">🏆</div>
+    <div style="font-size:26px;font-weight:900;color:#1F2937;margin-top:8px;">¡Clase completada!</div>
+    <div style="font-size:15px;color:#6B7280;margin-top:4px;">Ganaste <strong id="final-pts">0</strong> estrellas ⭐</div>
+  </div>
+
+  <div class="card" style="text-align:center;border-color:#C4B5FD;background:linear-gradient(135deg,#F3E8FF,#EDE9FE);">
+    <div style="font-size:15px;font-weight:800;color:#4C1D95;margin-bottom:1rem;">🌟 ¡Recapitulación! — Escucha todo lo que aprendiste</div>
+    <button class="abtn purple-btn" style="margin:4px;" onclick="spk('The Present Simple. I eat. You play. He reads. She sings. We run. They jump.',this)">▶ Repaso de sujetos y verbos</button>
+    <button class="abtn blue-btn" style="margin:4px;" onclick="spk('He eats. She reads. He plays. She dances. He runs. She jumps.',this)">▶ Regla de He / She + S</button>
+    <button class="abtn green-btn" style="margin:4px;" onclick="spk('I eat breakfast every day. She reads books at night. We love to play together.',this)">▶ Oraciones completas</button>
+    <button class="abtn orange-btn" style="margin:4px;" onclick="spk('Congratulations! You did a great job today. You are amazing!',this)">▶ Mensaje de felicitación</button>
+  </div>
+
+  <div class="card card-green">
+    <div style="font-size:15px;font-weight:800;color:#166534;margin-bottom:10px;">✅ Lo que aprendiste hoy:</div>
+    <div style="font-size:14px;color:#1F2937;line-height:2;">
+      ✅ El Presente Simple sirve para hablar de rutinas y cosas de todos los días<br>
+      ✅ Los sujetos: I, You, He, She, We, They<br>
+      ✅ La fórmula: Sujeto + Verbo + complemento<br>
+      ✅ Con He / She → el verbo lleva una "s" al final<br>
+      ✅ 16 verbos de acción en inglés<br>
+      ✅ Cómo armar oraciones completas en inglés
+    </div>
+  </div>
+
+  <div class="card card-yellow">
+    <div style="font-size:15px;font-weight:800;color:#92400E;margin-bottom:10px;">🎮 Juegos completados:</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div style="background:#FEF3C7;border-radius:12px;padding:10px;text-align:center;font-size:13px;font-weight:800;color:#92400E;">🃏 Vocabulario con audio</div>
+      <div style="background:#FEF3C7;border-radius:12px;padding:10px;text-align:center;font-size:13px;font-weight:800;color:#92400E;">🎯 Quiz de preguntas</div>
+      <div style="background:#FEF3C7;border-radius:12px;padding:10px;text-align:center;font-size:13px;font-weight:800;color:#92400E;">🔀 Une con su significado</div>
+      <div style="background:#FEF3C7;border-radius:12px;padding:10px;text-align:center;font-size:13px;font-weight:800;color:#92400E;">🧩 Armé oraciones</div>
+      <div style="background:#FEF3C7;border-radius:12px;padding:10px;text-align:center;font-size:13px;font-weight:800;color:#92400E;">🎰 Bingo de verbos</div>
+      <div style="background:#FEF3C7;border-radius:12px;padding:10px;text-align:center;font-size:13px;font-weight:800;color:#92400E;">✍️ Escribí oraciones</div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:1rem;">
+    <button class="abtn" style="background:linear-gradient(135deg,#7C3AED,#DB2777);font-size:16px;padding:14px 30px;" onclick="goSec(0)">🔄 ¡Repasar desde el inicio!</button>
+  </div>
+</div>
+
+</div><!-- end wrap -->
+
+<script>
+var synth=window.speechSynthesis;
+var usVoice=null;
+var pts=0;
+var maxPts=60;
+
+function loadVoices(){
+  var vs=synth.getVoices();
+  for(var i=0;i<vs.length;i++){
+    if(vs[i].lang==='en-US'){
+      if(!usVoice)usVoice=vs[i];
+      if(vs[i].name.indexOf('Samantha')>-1||vs[i].name.indexOf('Alex')>-1||vs[i].name.indexOf('Google US')>-1){usVoice=vs[i];break;}
+    }
+  }
+}
+if(synth.onvoiceschanged!==undefined)synth.onvoiceschanged=loadVoices;
+loadVoices();setTimeout(loadVoices,600);
+
+function spk(t,btn){
+  if(synth.speaking)synth.cancel();
+  loadVoices();
+  var u=new SpeechSynthesisUtterance(t);
+  u.lang='en-US';u.rate=0.82;u.pitch=1.0;
+  if(usVoice)u.voice=usVoice;
+  if(btn){
+    var orig=btn.innerHTML;
+    btn.classList.add('playing');
+    btn.innerHTML='⏸ Hablando...';
+    u.onend=function(){btn.classList.remove('playing');btn.innerHTML=orig;};
+    u.onerror=function(){btn.classList.remove('playing');btn.innerHTML=orig;};
+  }
+  synth.speak(u);
+}
+
+function spkVocab(en,es,card){
+  spk(en,null);
+  card.style.transform='scale(1.1)';
+  card.style.background='linear-gradient(135deg,#C4B5FD,#A855F7)';
+  card.querySelector('.vc-en').style.color='#fff';
+  card.querySelector('.vc-es').style.color='#EDE9FE';
+  setTimeout(function(){
+    card.style.transform='';
+    card.style.background='';
+    card.querySelector('.vc-en').style.color='';
+    card.querySelector('.vc-es').style.color='';
+  },1400);
+}
+
+function addPts(n){
+  pts+=n;
+  if(pts>maxPts)pts=maxPts;
+  document.getElementById('pts-label').textContent=pts;
+  document.getElementById('final-pts').textContent=pts;
+  var pct=Math.round(pts/maxPts*100);
+  document.getElementById('prog-bar').style.width=pct+'%';
+  document.getElementById('prog-pct').textContent=pct>15?pct+'%':'';
+  var starCount=Math.floor(pts/maxPts*10);
+  for(var i=0;i<10;i++){
+    var s=document.getElementById('st'+i);
+    if(i<starCount&&!s.classList.contains('earned')){s.classList.add('earned');}
+  }
+  showPop('+'+n+' ⭐');
+}
+
+function showPop(msg){
+  var p=document.getElementById('score-pop');
+  document.getElementById('pop-text').textContent=msg;
+  document.getElementById('pop-emoji').textContent=pts>=maxPts?'🏆':'⭐';
+  p.className='score-pop show';
+  setTimeout(function(){p.className='score-pop hide';setTimeout(function(){p.className='score-pop';},400);},1200);
+}
+
+function chkQ(btn,correct,qid,fbid,award){
+  var q=document.getElementById(qid);
+  var opts=q.querySelectorAll('.opt');
+  opts.forEach(function(o){o.disabled=true;});
+  var fb=document.getElementById(fbid);
+  if(correct){
+    btn.classList.add('correct');
+    fb.textContent='🎉 ¡Correcto! ¡Muy bien!';
+    fb.className='qfb ok';
+    if(award)addPts(5);
+    spk('Great job!',null);
+  }else{
+    btn.classList.add('wrong');
+    fb.textContent='❌ Inténtalo de nuevo.';
+    fb.className='qfb bad';
+    setTimeout(function(){
+      btn.classList.remove('wrong');
+      opts.forEach(function(o){o.disabled=false;});
+      fb.textContent='';fb.className='qfb';
+    },2000);
+  }
+}
+
+/* NAV */
+var secCount=8;
+function goSec(n){
+  for(var i=0;i<secCount;i++){
+    var s=document.getElementById('sec'+i);
+    var t=document.querySelectorAll('.tab-btn')[i];
+    if(s)s.classList.toggle('visible',i===n);
+    if(t)t.classList.toggle('active',i===n);
+  }
+  if(n===3)renderMatch();
+  if(n===4)renderScramble();
+  if(n===5)renderBingo();
+  window.scrollTo(0,0);
+}
+
+/* STARS BG */
+(function(){
+  var bg=document.getElementById('stars-bg');
+  var colors=['#FFD166','#A855F7','#06B6D4','#F97316','#22C55E','#F472B6'];
+  for(var i=0;i<28;i++){
+    var d=document.createElement('div');
+    d.className='star';
+    var sz=Math.random()*12+4;
+    d.style.cssText='width:'+sz+'px;height:'+sz+'px;top:'+Math.random()*100+'%;left:'+Math.random()*100+'%;background:'+colors[Math.floor(Math.random()*colors.length)]+';animation-delay:'+Math.random()*2+'s;animation-duration:'+(1.5+Math.random()*2)+'s;';
+    bg.appendChild(d);
+  }
+})();
+
+/* MATCHING GAME */
+var matchData=[
+  {en:'eat',es:'comer'},
+  {en:'run',es:'correr'},
+  {en:'sleep',es:'dormir'},
+  {en:'play',es:'jugar'},
+  {en:'read',es:'leer'},
+  {en:'sing',es:'cantar'},
+  {en:'swim',es:'nadar'},
+  {en:'dance',es:'bailar'}
+];
+var matchState={selected:null,matched:0,totalMatched:0};
+var matchInit=false;
+
+function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=a[i];a[i]=a[j];a[j]=tmp;}return a;}
+
+function renderMatch(){
+  if(matchInit)return;
+  matchInit=true;
+  var en=document.getElementById('match-en');
+  var es=document.getElementById('match-es');
+  en.innerHTML='';es.innerHTML='';
+  matchState={selected:null,matched:0,awarded:false};
+  var enItems=matchData.slice();
+  var esItems=shuffle(matchData.slice());
+  enItems.forEach(function(item){
+    var b=document.createElement('button');
+    b.className='match-item';
+    b.textContent=item.en;
+    b.dataset.val=item.en;
+    b.dataset.side='en';
+    b.onclick=function(){handleMatch(this);};
+    var ab=document.createElement('button');
+    ab.className='abtn purple-btn';ab.style.cssText='font-size:10px;padding:4px 8px;margin-top:3px;display:block;width:100%;';
+    ab.textContent='▶ Oír';ab.onclick=function(e){e.stopPropagation();spk(item.en,this);};
+    var wrap=document.createElement('div');wrap.appendChild(b);wrap.appendChild(ab);
+    en.appendChild(wrap);
+  });
+  esItems.forEach(function(item){
+    var b=document.createElement('button');
+    b.className='match-item';
+    b.textContent=item.es;
+    b.dataset.val=item.en;
+    b.dataset.side='es';
+    b.onclick=function(){handleMatch(this);};
+    es.appendChild(b);
+  });
+}
+
+function handleMatch(btn){
+  if(btn.classList.contains('matched'))return;
+  if(!matchState.selected){
+    matchState.selected=btn;
+    btn.classList.add('selected');
+  }else{
+    var prev=matchState.selected;
+    if(prev===btn){btn.classList.remove('selected');matchState.selected=null;return;}
+    if(prev.dataset.val===btn.dataset.val&&prev.dataset.side!==btn.dataset.side){
+      prev.classList.remove('selected');prev.classList.add('matched');btn.classList.add('matched');
+      matchState.selected=null;matchState.matched++;
+      document.getElementById('match-score-label').textContent='Pares encontrados: '+matchState.matched+' / 8';
+      spk(prev.dataset.val,null);
+      document.getElementById('match-fb').innerHTML='<span style="color:#22C55E">✅ ¡Correcto!</span>';
+      setTimeout(function(){document.getElementById('match-fb').innerHTML='';},1200);
+      if(matchState.matched===8&&!matchState.awarded){matchState.awarded=true;addPts(8);document.getElementById('match-fb').innerHTML='<span style="color:#22C55E;font-size:18px;">🏆 ¡Completaste el juego!</span>';}
+    }else{
+      prev.classList.remove('selected');
+      btn.classList.add('wrong-flash');prev.classList.add('wrong-flash');
+      matchState.selected=null;
+      document.getElementById('match-fb').innerHTML='<span style="color:#EF4444">❌ No coinciden, intenta de nuevo.</span>';
+      setTimeout(function(){btn.classList.remove('wrong-flash');prev.classList.remove('wrong-flash');document.getElementById('match-fb').innerHTML='';},1500);
+    }
+  }
+}
+
+function resetMatch(){matchInit=false;renderMatch();}
+
+/* SCRAMBLE GAME */
+var scrambleSentences=[
+  {words:['I','eat','pizza','every','day'],es:'Yo como pizza todos los días.',audio:'I eat pizza every day.'},
+  {words:['She','reads','a','book','at','night'],es:'Ella lee un libro de noche.',audio:'She reads a book at night.'},
+  {words:['We','play','soccer','in','the','park'],es:'Nosotros jugamos fútbol en el parque.',audio:'We play soccer in the park.'},
+  {words:['He','drinks','milk','every','morning'],es:'Él bebe leche cada mañana.',audio:'He drinks milk every morning.'},
+  {words:['They','like','to','run','and','jump'],es:'A ellos les gusta correr y saltar.',audio:'They like to run and jump.'},
+  {words:['I','love','to','sing','and','dance'],es:'Me encanta cantar y bailar.',audio:'I love to sing and dance.'}
+];
+var scIdx=0;
+var scAnswerArr=[];
+var scAvail=[];
+
+function renderScramble(){
+  document.getElementById('sc-total').textContent=scrambleSentences.length;
+  loadScramble(scIdx);
+}
+
+function loadScramble(idx){
+  scIdx=idx;
+  var s=scrambleSentences[idx];
+  document.getElementById('sc-num').textContent=idx+1;
+  document.getElementById('sc-es-hint').textContent=s.es;
+  scAnswerArr=[];
+  scAvail=shuffle(s.words.slice());
+  renderScTiles();
+  renderScAnswer();
+  document.getElementById('sc-fb').innerHTML='';
+}
+
+function renderScTiles(){
+  var wrap=document.getElementById('sc-tiles');
+  wrap.innerHTML='';
+  scAvail.forEach(function(w,i){
+    var b=document.createElement('button');
+    b.className='sc-tile';
+    b.textContent=w;
+    b.dataset.idx=i;
+    b.onclick=function(){scPickTile(parseInt(this.dataset.idx));};
+    wrap.appendChild(b);
+  });
+}
+
+function renderScAnswer(){
+  var wrap=document.getElementById('sc-answer');
+  wrap.innerHTML='';
+  if(scAnswerArr.length===0){wrap.innerHTML='<span style="color:#9CA3AF;font-size:13px;font-weight:700;">Haz clic en las palabras de abajo para ordenarlas aquí...</span>';return;}
+  scAnswerArr.forEach(function(w,i){
+    var b=document.createElement('button');
+    b.className='sc-placed-tile';
+    b.textContent=w;
+    b.onclick=function(){scRemoveTile(i);};
+    wrap.appendChild(b);
+  });
+}
+
+function scPickTile(idx){
+  var w=scAvail[idx];
+  scAnswerArr.push(w);
+  scAvail.splice(idx,1);
+  renderScTiles();renderScAnswer();
+}
+
+function scRemoveTile(idx){
+  var w=scAnswerArr[idx];
+  scAvail.push(w);
+  scAnswerArr.splice(idx,1);
+  renderScTiles();renderScAnswer();
+}
+
+function scClear(){
+  var s=scrambleSentences[scIdx];
+  scAnswerArr=[];
+  scAvail=shuffle(s.words.slice());
+  renderScTiles();renderScAnswer();
+  document.getElementById('sc-fb').innerHTML='';
+}
+
+function scCheck(){
+  var s=scrambleSentences[scIdx];
+  var correct=scAnswerArr.join(' ')===s.words.join(' ');
+  var fb=document.getElementById('sc-fb');
+  if(correct){
+    fb.innerHTML='<span style="color:#22C55E">🎉 ¡Correcto! ¡Excelente!</span>';
+    addPts(5);
+    spk(s.audio,null);
+  }else{
+    fb.innerHTML='<span style="color:#EF4444">❌ Inténtalo de nuevo. Revisa el orden.</span>';
+  }
+}
+
+function scPlayAudio(){
+  var s=scrambleSentences[scIdx];
+  spk(s.audio,document.getElementById('sc-audio-btn'));
+}
+
+function scNext(){
+  var next=(scIdx+1)%scrambleSentences.length;
+  loadScramble(next);
+}
+
+/* BINGO GAME */
+var bingoWords=[
+  {en:'eat',es:'comer'},{en:'run',es:'correr'},{en:'sleep',es:'dormir'},{en:'play',es:'jugar'},
+  {en:'read',es:'leer'},{en:'sing',es:'cantar'},{en:'swim',es:'nadar'},{en:'dance',es:'bailar'},
+  {en:'drink',es:'beber'},{en:'jump',es:'saltar'},{en:'write',es:'escribir'},{en:'watch',es:'ver'},
+  {en:'like',es:'gustar'},{en:'love',es:'amar'},{en:'go',es:'ir'},{en:'have',es:'tener'}
+];
+var bingoCard=[];
+var bingoMarked=[];
+var bingoCalled=[];
+var bingoDone=false;
+
+function renderBingo(){
+  if(bingoCard.length>0)return;
+  bingoCard=shuffle(bingoWords.slice()).slice(0,12);
+  bingoMarked=new Array(12).fill(false);
+  var grid=document.getElementById('bingo-grid');
+  grid.style.gridTemplateColumns='repeat(4,1fr)';
+  grid.innerHTML='';
+  bingoCard.forEach(function(item,i){
+    var cell=document.createElement('div');
+    cell.className='bingo-cell';
+    cell.innerHTML='<div style="font-weight:900;font-size:13px;">'+item.en+'</div><div style="font-size:10px;opacity:.7;margin-top:2px;">'+item.es+'</div>';
+    cell.dataset.idx=i;
+    cell.onclick=function(){bingoCellClick(parseInt(this.dataset.idx));};
+    grid.appendChild(cell);
+  });
+}
+
+function bingoCellClick(idx){
+  var calledEn=document.getElementById('bingo-called-en').textContent;
+  if(bingoCard[idx].en===calledEn){
+    bingoMarked[idx]=true;
+    document.querySelectorAll('#bingo-grid .bingo-cell')[idx].classList.add('marked');
+    checkBingo();
+  }
+}
+
+function bingoDraw(){
+  if(bingoDone)return;
+  var remaining=bingoWords.filter(function(w){return bingoCalled.indexOf(w.en)<0;});
+  if(remaining.length===0){bingoCalled=[];remaining=bingoWords.slice();}
+  var picked=remaining[Math.floor(Math.random()*remaining.length)];
+  bingoCalled.push(picked.en);
+  document.getElementById('bingo-called-en').textContent=picked.en;
+  document.getElementById('bingo-called-es').textContent='Español: '+picked.es;
+  spk(picked.en,null);
+}
+
+function checkBingo(){
+  var rows=[[0,1,2,3],[4,5,6,7],[8,9,10,11],[0,4,8],[1,5,9],[2,6,10],[3,7,11]];
+  for(var r=0;r<rows.length;r++){
+    if(rows[r].every(function(i){return bingoMarked[i];})){
+      document.getElementById('bingo-fb').innerHTML='<span style="color:#22C55E;font-size:18px;">🎉 ¡BINGO! ¡Ganaste!</span>';
+      if(!bingoDone){bingoDone=true;addPts(10);}
+      return;
+    }
+  }
+}
+
+function bingoReset(){
+  bingoCard=[];bingoCalled=[];bingoDone=false;
+  document.getElementById('bingo-called-en').textContent='—';
+  document.getElementById('bingo-called-es').textContent='Presiona "Llamar" para empezar';
+  document.getElementById('bingo-fb').innerHTML='';
+  renderBingo();
+}
+</script>
